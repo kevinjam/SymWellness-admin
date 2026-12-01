@@ -57,7 +57,8 @@ every action is written to the audit log.
 | Where | What |
 | --- | --- |
 | **App controls** | Maintenance mode (every app request gets a friendly 503 while on; sign-in, payments and the console stay reachable) and per-feature switches (Thesis, calorie scan, meal planner…) with an optional message. Takes effect within ~15 seconds. Fails open: if the database is unreachable the app is not locked out. |
-| **Notifications** | Push broadcast to an audience (everyone, patients, doctors, subscribers, trial, free, inactive 30+ days) with device count, lock-screen preview, test-to-self and delivery history. Dead device tokens are cleaned up automatically. |
+| **Notifications → Push** | Broadcast to an audience (everyone, patients, doctors, subscribers, trial, free, inactive 30+ days) with device count, lock-screen preview, test-to-self and delivery history. Dead device tokens are cleaned up automatically. |
+| **Notifications → Email** | Monitor Brevo transactional email: welcome, onboarding, signup inactive, win-back, trial ending. Delivery log with status, Brevo message id, and filters by type. |
 | **Users → Free access** | Grant premium without a payment (reason required, optional end date). Stored separately from Stripe data and shown in the app as the complimentary plan. |
 | **Users → Send a notification** | One-off push to a single user. |
 | **Content** | Daily insights (create / edit / pause), onboarding quote, curated mindfulness books. |

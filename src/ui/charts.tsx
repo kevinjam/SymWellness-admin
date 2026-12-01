@@ -173,10 +173,12 @@ export function BarChart({
   data,
   color = 'var(--brand)',
   height = 140,
+  formatValue,
 }: {
   data: Point[];
   color?: string;
   height?: number;
+  formatValue?: (n: number) => string;
 }) {
   const [hover, setHover] = useState<number | null>(null);
   const max = Math.max(...data.map((d) => d.count), 1);
@@ -202,7 +204,9 @@ export function BarChart({
       <div className="mt-2 flex justify-between text-[11px] text-ink-3">
         <span>{data[0] ? fmtShortDay(data[0].date) : ''}</span>
         <span className="num h-4 text-ink-2">
-          {hover != null ? `${fmtShortDay(data[hover].date)} · ${fmtNumber(data[hover].count)}` : ''}
+          {hover != null
+            ? `${fmtShortDay(data[hover].date)} · ${formatValue ? formatValue(data[hover].count) : fmtNumber(data[hover].count)}`
+            : ''}
         </span>
         <span>{data.length ? fmtShortDay(data[data.length - 1].date) : ''}</span>
       </div>
@@ -272,8 +276,10 @@ export function Donut({
 
 export function HBars({
   rows,
+  formatValue,
 }: {
   rows: Array<{ label: string; value: number; color?: string; hint?: string }>;
+  formatValue?: (n: number) => string;
 }) {
   const max = Math.max(...rows.map((r) => r.value), 1);
   return (
@@ -283,7 +289,7 @@ export function HBars({
           <div className="mb-1.5 flex items-baseline justify-between gap-3 text-[13px]">
             <span className="truncate font-medium text-ink">{r.label}</span>
             <span className="num shrink-0 text-ink-2">
-              {fmtNumber(r.value)}
+              {formatValue ? formatValue(r.value) : fmtNumber(r.value)}
               {r.hint && <span className="ml-1.5 text-ink-3">{r.hint}</span>}
             </span>
           </div>

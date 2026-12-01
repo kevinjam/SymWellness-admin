@@ -128,6 +128,29 @@ export interface Usage {
   generatedAt: string;
 }
 
+export interface AiCostBucket {
+  usd: number;
+  calls: number;
+}
+
+export interface AiCosts {
+  days: number;
+  since: string;
+  totalUsd: number;
+  byFeature: Array<AiCostBucket & { feature: string }>;
+  byTier: Array<AiCostBucket & { tier: string }>;
+  daily: Array<AiCostBucket & { date: string }>;
+  topUsers: Array<
+    AiCostBucket & {
+      userId: string;
+      name?: string;
+      email?: string;
+      plan?: string;
+    }
+  >;
+  generatedAt: string;
+}
+
 export interface DeletionRequest {
   id: string;
   userId: string;
@@ -192,11 +215,22 @@ export interface Clinic {
   name: string;
   address: string;
   city: string;
+  state?: string;
   phone: string;
+  hours?: string;
   type: string;
   rating: number;
+  latitude?: number;
+  longitude?: number;
+  description?: string;
+  website?: string;
   acceptingNewPatients: boolean;
+  openNow?: boolean;
+  offersReferrals?: boolean;
+  isPublished?: boolean;
 }
+
+export type ClinicFull = Clinic;
 
 export interface ClinicList extends Paged {
   clinics: Clinic[];
@@ -391,6 +425,48 @@ export interface CampaignList extends Paged {
   campaigns: Campaign[];
   segments: AudienceSegment[];
   configured: boolean;
+}
+
+export interface EmailActivityEntry {
+  id: string;
+  userId: string;
+  email: string;
+  name: string;
+  kind: string;
+  key: string;
+  status: 'sent' | 'failed' | 'claimed';
+  sentAt: string | null;
+  messageId: string;
+  error: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface EmailActivity extends Paged {
+  days: number;
+  since: string;
+  configured: boolean;
+  lifecycleEnabled: boolean;
+  lifecycleCampaigns: string[];
+  kinds: Array<{ key: string; label: string }>;
+  summary: {
+    sent: number;
+    failed: number;
+    claimed: number;
+    welcomeAccountFlags: number;
+    welcomeLedgerSent: number;
+    staleClaims: number;
+    byKind: Array<{
+      kind: string;
+      label: string;
+      total: number;
+      sent: number;
+      failed: number;
+      claimed: number;
+    }>;
+  };
+  daily: Array<{ date: string; count: number }>;
+  entries: EmailActivityEntry[];
 }
 
 /* ------------------------------------------------------------- Content */

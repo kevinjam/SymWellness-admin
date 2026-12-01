@@ -5,6 +5,7 @@ import type {
   Book,
   BookList,
   CampaignList,
+  EmailActivity,
   ControlsInput,
   DoctorFull,
   InsightFull,
@@ -18,6 +19,7 @@ import type {
   CatalogType,
   CreatedUser,
   DeletePreview,
+  ClinicFull,
   ClinicList,
   DeletionList,
   DoctorList,
@@ -26,6 +28,7 @@ import type {
   SubscriptionList,
   SupportList,
   Usage,
+  AiCosts,
   UserDetail,
   UserInput,
   UserList,
@@ -59,6 +62,8 @@ export const admin = {
     api.get<SubscriptionList>('/api/admin/subscriptions', q, signal),
   usage: (days: number, signal?: AbortSignal) =>
     api.get<Usage>('/api/admin/usage', { days }, signal),
+  aiCosts: (days: number, signal?: AbortSignal) =>
+    api.get<AiCosts>('/api/admin/ai-costs', { days }, signal),
 
   deletionRequests: (q: Query, signal?: AbortSignal) =>
     api.get<DeletionList>('/api/admin/deletion-requests', q, signal),
@@ -80,6 +85,13 @@ export const admin = {
   setDoctorStatus: (id: string, isActive: boolean) =>
     api.put(`/api/admin/doctors/${id}/status`, { isActive }),
   clinics: (q: Query, signal?: AbortSignal) => api.get<ClinicList>('/api/admin/clinics', q, signal),
+  clinic: (id: string, signal?: AbortSignal) =>
+    api.get<ClinicFull>(`/api/admin/clinics/${id}`, undefined, signal),
+  saveClinic: (id: string | null, input: Partial<ClinicFull>) =>
+    id ? api.put<{ id: string }>(`/api/admin/clinics/${id}`, input) : api.post<{ id: string }>('/api/admin/clinics', input),
+  deleteClinic: (id: string) => api.del<{ id: string }>(`/api/admin/clinics/${id}`),
+  seedStarterClinics: (force = false) =>
+    api.post<{ inserted: number; skipped: boolean; total: number }>('/api/admin/clinics/seed-starter', { force }),
 
   insights: (q: Query, signal?: AbortSignal) =>
     api.get<InsightList>('/api/admin/insights', q, signal),
@@ -119,6 +131,8 @@ export const admin = {
 
   campaigns: (q: Query, signal?: AbortSignal) =>
     api.get<CampaignList>('/api/admin/notifications', q, signal),
+  emailActivity: (q: Query, signal?: AbortSignal) =>
+    api.get<EmailActivity>('/api/admin/email-activity', q, signal),
   audience: (segment: string, signal?: AbortSignal) =>
     api.get<{ segment: string; count: number; configured: boolean }>(
       '/api/admin/notifications/audience',

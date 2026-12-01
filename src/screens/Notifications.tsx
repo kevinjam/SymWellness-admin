@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { BellRing, Lock, Send, Users as UsersIcon } from 'lucide-react';
+import { EmailNotificationsPanel } from './EmailNotificationsPanel';
 import { useAuth } from '../lib/auth';
 import { admin } from '../lib/endpoints';
 import { fmtNumber, fmtRelative } from '../lib/format';
 import type { Campaign } from '../lib/types';
 import { useResource } from '../lib/useResource';
 import {
-  Badge, Button, Card, CardHeader, EmptyState, ErrorState, Field, Input, PageHeader, Pagination, Select,
+  Badge,   Button, Card, CardHeader, EmptyState, ErrorState, Field, Input, PageHeader, Pagination, Segmented, Select,
   TableSkeleton, Td, Textarea, Th, cn, type Tone,
 } from '../ui/kit';
 import { ConfirmDialog, useToast } from '../ui/overlay';
@@ -24,6 +25,7 @@ const STATUS: Record<Campaign['status'], { tone: Tone; label: string }> = {
 export function Notifications() {
   const { me } = useAuth();
   const canSend = Boolean(me?.isSuperAdmin);
+  const [channel, setChannel] = useState<'push' | 'email'>('push');
   const [page, setPage] = useState(1);
   const list = useResource((s) => admin.campaigns({ page, limit: 10 }, s), [page]);
 
@@ -35,10 +37,31 @@ export function Notifications() {
     return () => window.clearInterval(t);
   }, [sending, list.reload]);
 
+  const openUser = (userId: string) => {
+    window.location.hash = `/users/${userId}`;
+  };
+
   return (
     <div className="rise">
-      <PageHeader title="Notifications" description="Send a push message to a group of users." />
+      <PageHeader
+        title="Notifications"
+        description="Monitor push broadcasts and transactional email (welcome, onboarding, win-back, trial ending)."
+        actions={
+          <Segmented
+            options={[
+              { label: 'Push', value: 'push' as const },
+              { label: 'Email', value: 'email' as const },
+            ]}
+            value={channel}
+            onChange={setChannel}
+          />
+        }
+      />
 
+      {channel === 'email' ? (
+        <EmailNotificationsPanel onOpenUser={openUser} />
+      ) : (
+        <>
       {list.data && !list.data.configured && (
         <div className="mb-5 rounded-xl bg-warn-soft px-4 py-3 text-sm text-warn">
           Push delivery is not configured on the server (Firebase credentials are missing), so messages cannot be sent.
@@ -106,6 +129,8 @@ export function Notifications() {
           </>
         )}
       </Card>
+        </>
+      )}
     </div>
   );
 }

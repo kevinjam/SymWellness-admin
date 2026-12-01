@@ -33,7 +33,7 @@ export const NAV: NavItem[] = [
   { id: 'controls', label: 'App controls', icon: SlidersHorizontal, group: 'Operations', keywords: 'maintenance kill switch feature flags disable' },
   { id: 'support', label: 'Support inbox', icon: LifeBuoy, group: 'Operations', keywords: 'tickets bugs messages' },
   { id: 'care', label: 'Care network', icon: Stethoscope, group: 'Operations', keywords: 'doctors clinics providers' },
-  { id: 'notifications', label: 'Notifications', icon: Bell, group: 'Operations', keywords: 'push' },
+  { id: 'notifications', label: 'Notifications', icon: Bell, group: 'Operations', keywords: 'push email brevo welcome lifecycle winback' },
   { id: 'compliance', label: 'Compliance', icon: ShieldCheck, group: 'Governance', keywords: 'deletion audit privacy gdpr hipaa' },
   { id: 'settings', label: 'Settings', icon: Settings, group: 'Governance', keywords: 'theme account api' },
 ];

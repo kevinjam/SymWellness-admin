@@ -84,7 +84,7 @@ function Shell() {
       screen = <Subscriptions navigate={go} />;
       break;
     case 'usage':
-      screen = <Usage />;
+      screen = <Usage navigate={go} />;
       break;
     case 'support':
       screen = <Support />;
